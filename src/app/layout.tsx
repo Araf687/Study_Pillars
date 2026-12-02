@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   keywords: ["HSC ICT coaching", "HSC English coaching", "Mirpur coaching", "Study Pillars", "এইচএসসি আইসিটি কোচিং", "মিরপুর কোচিং"],
   openGraph: {
     title: "Study Pillars — ইংরেজি ও আইসিটিতে গড়ে তোলো মজবুত ভিত্তি",
-    description: "HSC English & ICT — মিরপুর ১০ ও মিরপুর ১৪-এর মাঝে, ঢাকা। Building Strong Foundations.",
+    description: "HSC English & ICT — মিরপুর ১৩, ঢাকা। Building Strong Foundations.",
     locale: "bn_BD",
     type: "website",
     images: [{ url: "/brand/og-logo.png", width: 2048, height: 2048, alt: "Study Pillars" }],

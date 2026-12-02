@@ -27,8 +27,9 @@ export function PostTable({ posts }: { posts: Row[] }) {
     if (!confirm(`"${p.title}" পোস্টটি স্থায়ীভাবে মুছে ফেলবেন?`)) return;
     setBusyId(p.id);
     start(async () => {
-      await deletePostAction(p.id);
+      const res = await deletePostAction(p.id);
       setBusyId(null);
+      if (!res.ok) alert(res.error);
     });
   }
 

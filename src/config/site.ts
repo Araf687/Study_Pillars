@@ -26,7 +26,7 @@ export const site = {
   youtube: "https://youtube.com/@studypillars", // https://youtube.com/@...
 
   // ── ঠিকানা ──
-  addressShort: "মিরপুর ১০ ও মিরপুর ১৪-এর মাঝে, ঢাকা",
+  addressShort: "মিরপুর ১৩, ঢাকা",
   addressLandmark: "হারম্যান মেইনার কলেজের কাছে", // না চাইলে "" করে দিন
   addressFull: "", // বাসা/রোড নম্বরসহ পূর্ণ ঠিকানা
   mapLink:

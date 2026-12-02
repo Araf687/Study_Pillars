@@ -18,7 +18,7 @@ const jsonLd = {
   name: site.name,
   slogan: site.slogan,
   logo: `${site.url}/brand/og-logo.png`,
-  address: { "@type": "PostalAddress", addressLocality: "Mirpur, Dhaka", addressCountry: "BD" },
+  address: { "@type": "PostalAddress", addressLocality: "Mirpur 13, Dhaka", addressCountry: "BD" },
   ...(site.phone ? { telephone: site.phone } : {}),
 };
 
