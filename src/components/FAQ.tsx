@@ -2,7 +2,7 @@ import { ChevronDown } from "lucide-react";
 import { site, ph, phoneLabel } from "@/config/site";
 import { SectionHeading } from "./SectionHeading";
 
-const faqs = [
+export const faqs = [
   {
     q: "কোন কোন বিষয় পড়ানো হয়?",
     a: "এইচএসসি ইংরেজি (১ম ও ২য় পত্র) এবং এইচএসসি আইসিটি (৬টি অধ্যায়, প্র্যাকটিক্যালসহ)। HSC ১ম ও ২য় বর্ষ — দুই বর্ষের শিক্ষার্থীরাই ভর্তি হতে পারবে।",

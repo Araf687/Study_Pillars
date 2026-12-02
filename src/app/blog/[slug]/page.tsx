@@ -7,7 +7,9 @@ import { Navbar } from "@/components/Navbar";
 import { Footer, MobileBar } from "@/components/Footer";
 import { PostCard } from "@/components/blog/PostCard";
 import { Lightbox, ReadingProgress, Share, Toc } from "@/components/blog/ArticleClient";
-import { bn, formatDate, getPostBySlug, getPublishedPosts, readingMinutes, withHeadingIds } from "@/lib/posts";
+import { bn, formatDate, getPostBySlug, getPublishedPosts, plainText, readingMinutes, withHeadingIds } from "@/lib/posts";
+import { JsonLd } from "@/components/JsonLd";
+import { absUrl, breadcrumbLd, orgId, siteUrl } from "@/lib/seo";
 import { site } from "@/config/site";
 
 export const dynamic = "force-dynamic";
@@ -21,18 +23,32 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const post = await load((await params).slug);
-  if (!post) return { title: "লেখা পাওয়া যায়নি | Study Pillars" };
+  if (!post) return { title: "লেখা পাওয়া যায়নি", robots: { index: false } };
+  const url = `/blog/${encodeURIComponent(post.slug)}`;
+  const image = post.cover
+    ? { url: post.cover, alt: post.title }
+    : { url: "/blog/opengraph-image", width: 1200, height: 630, alt: "Study Pillars Blog" };
   return {
-    title: `${post.title} | Study Pillars ব্লগ`,
+    title: post.title,
     description: post.excerpt,
+    keywords: [...post.tags, post.category, "HSC", "Study Pillars"],
+    authors: [{ name: post.author }],
+    alternates: { canonical: url },
     openGraph: {
+      type: "article",
+      url,
+      siteName: site.name,
+      locale: "bn_BD",
       title: post.title,
       description: post.excerpt,
-      type: "article",
       publishedTime: post.publishedAt ?? undefined,
+      modifiedTime: post.updatedAt,
       authors: [post.author],
-      images: [post.cover || "/brand/og-logo.png"],
+      section: post.category,
+      tags: post.tags,
+      images: [image],
     },
+    twitter: { card: "summary_large_image", title: post.title, description: post.excerpt, images: [image.url] },
   };
 }
 
@@ -51,16 +67,35 @@ export default async function PostPage({ params }: { params: Params }) {
   const related = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 3);
   const showToc = headings.length >= 2;
 
+  const postUrl = absUrl(`/blog/${encodeURIComponent(post.slug)}`);
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt,
-    image: post.cover || `${site.url}/brand/og-logo.png`,
-    datePublished: post.publishedAt,
-    dateModified: post.updatedAt,
-    author: { "@type": "Person", name: post.author },
-    publisher: { "@type": "Organization", name: site.name, logo: { "@type": "ImageObject", url: `${site.url}/brand/og-logo.png` } },
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${postUrl}#article`,
+        mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
+        url: postUrl,
+        headline: post.title,
+        description: post.excerpt,
+        image: post.cover || absUrl("/blog/opengraph-image"),
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt,
+        inLanguage: "bn-BD",
+        articleSection: post.category,
+        keywords: post.tags.join(", "),
+        wordCount: plainText(post.content).split(" ").filter(Boolean).length,
+        timeRequired: `PT${minutes}M`,
+        author: { "@type": post.author === site.name ? "Organization" : "Person", name: post.author, url: siteUrl },
+        publisher: { "@id": orgId },
+        isPartOf: { "@id": absUrl("/blog#blog") },
+      },
+      breadcrumbLd([
+        { name: "হোম", path: "/" },
+        { name: "ব্লগ", path: "/blog" },
+        { name: post.category, path: `/blog?category=${encodeURIComponent(post.category)}` },
+        { name: post.title, path: `/blog/${encodeURIComponent(post.slug)}` },
+      ]),
+    ],
   };
 
   return (
@@ -176,7 +211,7 @@ export default async function PostPage({ params }: { params: Params }) {
       <Footer />
       <MobileBar />
       <Lightbox />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
     </>
   );
 }

@@ -46,6 +46,14 @@ npm run build && npm start
 - ছবি/ভিডিও: Google Drive-এ ফাইল **Anyone with the link** করে শেয়ার দিয়ে লিংক পেস্ট করুন। YouTube লিংকও চলে।
 - শুরুর নমুনা পোস্ট ("HTML শেখার সহজ উপায়") অ্যাডমিন থেকে মুছে দিতে পারেন।
 
+## SEO
+- সব SEO সেটিং: `src/lib/seo.ts` (টাইটেল, বর্ণনা, কিওয়ার্ড, প্রতিষ্ঠানের তথ্য)
+- আপনা-আপনি তৈরি হয়: `/sitemap.xml` (ব্লগ পোস্টসহ), `/robots.txt` (`/admin` বন্ধ), `/manifest.webmanifest`, শেয়ার ইমেজ (`/opengraph-image`, `/blog/opengraph-image`)
+- Structured data (Google): প্রতিষ্ঠান + লোকাল বিজনেস, কোর্স, FAQ, মেন্টর, ব্লগ পোস্ট, breadcrumb
+- ডোমেইন: Vercel-এ নিজে থেকেই production ডোমেইন নেয়। অন্য কোথাও হলে `NEXT_PUBLIC_SITE_URL=https://আপনার-ডোমেইন` দিন।
+- Google Search Console: HTML tag পদ্ধতির কোডটি `GOOGLE_SITE_VERIFICATION` env-এ দিন, তারপর সেখানে `sitemap.xml` সাবমিট করুন।
+- ব্লগ পোস্টে কভার ছবি দিলে শেয়ার করার সময় সেটাই দেখায়।
+
 ## Deploy
 ব্লগ পোস্ট JSON ফাইলে সেভ হয়, তাই এমন সার্ভারে চালাতে হবে যেখানে ফাইল লেখা যায় (VPS / Node.js হোস্টিং, `npm run build && npm start`)।
 Vercel-এ ফাইল স্থায়ীভাবে সেভ হয় না — সেখানে নিতে চাইলে `src/lib/posts.ts`-এর read/write ডাটাবেসে বদলাতে হবে।

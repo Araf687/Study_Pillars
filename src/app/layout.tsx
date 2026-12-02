@@ -7,20 +7,45 @@ import "@fontsource/poppins/400.css";
 import "@fontsource/poppins/700.css";
 import "./globals.css";
 import { site } from "@/config/site";
+import { seo, siteUrl } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: "Study Pillars | HSC English ও ICT কোচিং — মিরপুর, ঢাকা",
-  description:
-    "ইন্ডাস্ট্রিতে কাজ করা ইঞ্জিনিয়ারদের কাছে HSC ICT, আর বেসিক থেকে ধাপে ধাপে HSC English। বইয়ের কনসেপ্ট বাস্তবে কীভাবে কাজ করে — সেটা দেখিয়ে শেখায় Study Pillars।",
-  keywords: ["HSC ICT coaching", "HSC English coaching", "Mirpur coaching", "Study Pillars", "এইচএসসি আইসিটি কোচিং", "মিরপুর কোচিং"],
+  metadataBase: new URL(siteUrl),
+  title: { default: seo.titleDefault, template: `%s | ${site.name}` },
+  description: seo.description,
+  keywords: seo.keywords,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: siteUrl }],
+  creator: site.name,
+  publisher: site.name,
+  category: "education",
+  alternates: { canonical: "/" },
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
-    title: "Study Pillars — ইংরেজি ও আইসিটিতে গড়ে তোলো মজবুত ভিত্তি",
-    description: "HSC English & ICT — মিরপুর ১৩, ঢাকা। Building Strong Foundations.",
-    locale: "bn_BD",
     type: "website",
-    images: [{ url: "/brand/og-logo.png", width: 2048, height: 2048, alt: "Study Pillars" }],
+    siteName: site.name,
+    locale: "bn_BD",
+    url: "/",
+    title: "Study Pillars — ইংরেজি ও আইসিটিতে গড়ে তোলো মজবুত ভিত্তি",
+    description: "HSC English & ICT কোচিং — মিরপুর ১৩, ঢাকা। ইন্ডাস্ট্রির ইঞ্জিনিয়ারদের কাছে বাস্তব উদাহরণ দিয়ে বুঝে শেখো।",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Study Pillars — HSC English ও ICT কোচিং, মিরপুর ১৩",
+    description: "ইন্ডাস্ট্রির ইঞ্জিনিয়ারদের কাছে বাস্তব উদাহরণ দিয়ে HSC ICT ও English শেখো।",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  icons: { icon: "/icon.png", apple: "/brand/logo-mark.png" },
+  // Google Search Console / Bing যাচাইয়ের কোড — Vercel-এর Environment Variables-এ দিন
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
+  },
+  other: { "geo.region": "BD-13", "geo.placename": "Mirpur 13, Dhaka" },
 };
 
 export const viewport: Viewport = {

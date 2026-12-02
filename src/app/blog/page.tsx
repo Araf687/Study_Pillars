@@ -6,16 +6,28 @@ import { Navbar } from "@/components/Navbar";
 import { Footer, MobileBar } from "@/components/Footer";
 import { CategoryPill, Meta, PostCard } from "@/components/blog/PostCard";
 import { bn, getPublishedPosts, plainText } from "@/lib/posts";
+import { JsonLd } from "@/components/JsonLd";
+import { absUrl, breadcrumbLd, orgId } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "ব্লগ | Study Pillars",
-  description: "HSC ICT ও English শেখার টিপস, বাস্তব উদাহরণ, পরীক্ষার প্রস্তুতি আর অভিভাবকদের জন্য পরামর্শ — Study Pillars ব্লগ।",
-  openGraph: { title: "Study Pillars ব্লগ", type: "website", images: ["/brand/og-logo.png"] },
-};
-
 type SP = Promise<{ q?: string; category?: string }>;
+
+const blogDescription = "HSC ICT ও English শেখার টিপস, বাস্তব উদাহরণ, পরীক্ষার প্রস্তুতি আর অভিভাবকদের জন্য পরামর্শ — Study Pillars ব্লগ।";
+
+export async function generateMetadata({ searchParams }: { searchParams: SP }): Promise<Metadata> {
+  const { q, category } = await searchParams;
+  const title = category ? `${category} — ব্লগ` : "ব্লগ — HSC ICT ও English শেখার টিপস";
+  const canonical = category ? `/blog?category=${encodeURIComponent(category)}` : "/blog";
+  return {
+    title,
+    description: category ? `${category} বিষয়ে Study Pillars-এর সব লেখা। ${blogDescription}` : blogDescription,
+    alternates: { canonical },
+    // সার্চ রেজাল্টের পাতা Google-এ ইনডেক্স হবে না (ডুপ্লিকেট এড়াতে)
+    robots: q ? { index: false, follow: true } : undefined,
+    openGraph: { type: "website", url: canonical, title: `Study Pillars ${title}`, description: blogDescription, siteName: "Study Pillars", locale: "bn_BD" },
+  };
+}
 
 export default async function BlogPage({ searchParams }: { searchParams: SP }) {
   const { q = "", category = "" } = await searchParams;
@@ -153,6 +165,29 @@ export default async function BlogPage({ searchParams }: { searchParams: SP }) {
       </main>
       <Footer />
       <MobileBar />
+      <JsonLd
+        data={{
+          "@graph": [
+            {
+              "@type": "Blog",
+              "@id": absUrl("/blog#blog"),
+              url: absUrl("/blog"),
+              name: "Study Pillars ব্লগ",
+              description: blogDescription,
+              inLanguage: "bn-BD",
+              publisher: { "@id": orgId },
+              blogPost: all.slice(0, 20).map((p) => ({
+                "@type": "BlogPosting",
+                headline: p.title,
+                url: absUrl(`/blog/${encodeURIComponent(p.slug)}`),
+                datePublished: p.publishedAt,
+                ...(p.cover ? { image: p.cover } : {}),
+              })),
+            },
+            breadcrumbLd([{ name: "হোম", path: "/" }, { name: "ব্লগ", path: "/blog" }]),
+          ],
+        }}
+      />
     </>
   );
 }
