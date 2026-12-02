@@ -47,11 +47,13 @@ export const site = {
   freeDemoClass: false,
 
   // ── মেন্টর (ব্রোশিওরের মতো ৩ জন ICT, ২ জন English)। ছবি public/mentors/ ফোল্ডারে রাখুন ──
+  // নাম খালি থাকলে সেই মেন্টর সাইটে দেখাবে না
   mentors: [
-    { name: "", role: "", subject: "ICT", photo: "" },
-    { name: "", role: "", subject: "ICT", photo: "" },
-    { name: "", role: "", subject: "ICT", photo: "" },
-    { name: "", role: "", subject: "English", photo: "" },
+    { name: "Araf", role: "Senior Software Engineer", subject: "ICT", photo: "/mentors/araf.jpg" },
+    { name: "Pias", role: "System Engineer", subject: "ICT", photo: "/mentors/pias.jpg" },
+    { name: "Opu", role: "PLC Engineer", subject: "ICT", photo: "/mentors/opu.jpg" },
+    { name: "Faisal", role: "Senior UI/UX Engineer", subject: "ICT", photo: "/mentors/faisal.jpg" },
+    { name: "Ahmed Sayem", role: "", subject: "English", photo: "/mentors/sayem.jpg" },
     { name: "", role: "", subject: "English", photo: "" },
   ] as { name: string; role: string; subject: "ICT" | "English"; photo: string }[],
 };

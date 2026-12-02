@@ -13,6 +13,7 @@ const ictAreas = [
 ];
 
 export function Teachers() {
+  const mentors = site.mentors.filter((m) => m.name);
   return (
     <section id="mentors" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -22,25 +23,34 @@ export function Teachers() {
           sub="আমাদের আইসিটি মেন্টররা বর্তমানে প্রযুক্তি খাতে কাজ করছেন। তাই বইয়ের প্রতিটা অধ্যায় বাস্তবে কোথায় ব্যবহার হয় — সেটা তারা নিজের কাজ থেকেই দেখাতে পারেন।"
         />
 
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {site.mentors.map((m, i) => (
-            <li key={i} className="rounded-2xl border border-line bg-surface/50 p-5 text-center">
-              {m.photo ? (
-                <img src={m.photo} alt={m.name} className="mx-auto h-24 w-24 rounded-full border-4 border-white object-cover shadow" />
-              ) : (
-                <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border-2 border-line bg-[#ebe7de] text-muted">
-                  <UserRound className="h-10 w-10" />
-                </div>
-              )}
-              <p className="mt-4 text-lg font-bold text-navy-800">{m.name || "[মেন্টরের নাম]"}</p>
-              <p className="text-sm text-muted">{m.role || "[পদবি]"}</p>
-              <span
-                className={`mt-3 inline-block rounded-full border-2 px-4 py-0.5 font-display text-sm font-semibold ${
-                  m.subject === "ICT" ? "border-brand-green text-brand-green" : "border-brand-blue-deep text-brand-blue-deep"
-                }`}
-              >
-                {m.subject}
-              </span>
+        <ul className="mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
+          {mentors.map((m) => (
+            <li key={m.name} className="group overflow-hidden rounded-3xl border border-line bg-surface/50 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-navy-800/10">
+              <div className="relative aspect-square overflow-hidden bg-[#ebe7de]">
+                {m.photo ? (
+                  <img
+                    src={m.photo}
+                    alt={m.name}
+                    width={600}
+                    height={600}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.04]"
+                  />
+                ) : (
+                  <span className="grid h-full place-items-center text-muted"><UserRound className="h-14 w-14" /></span>
+                )}
+                <span
+                  className={`absolute left-3 top-3 rounded-full px-3 py-0.5 font-display text-xs font-semibold text-white shadow ${
+                    m.subject === "ICT" ? "bg-brand-green" : "bg-brand-blue-deep"
+                  }`}
+                >
+                  {m.subject}
+                </span>
+              </div>
+              <div className="p-4 text-center sm:p-5">
+                <p className="font-display text-lg font-bold text-navy-800 sm:text-xl">{m.name}</p>
+                {m.role && <p className="mt-0.5 font-display text-sm text-muted">{m.role}</p>}
+              </div>
             </li>
           ))}
         </ul>
