@@ -1,0 +1,88 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Menu, Phone, X } from "lucide-react";
+import { Logo } from "./Logo";
+import { navLinks, phoneLabel, telHref } from "@/config/site";
+
+export function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+  }, [open]);
+
+  return (
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || open ? "bg-white/95 shadow-[0_4px_20px_rgba(21,45,81,0.08)] backdrop-blur" : "bg-surface/80 backdrop-blur-sm"
+      }`}
+    >
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6" aria-label="মূল মেনু">
+        <a href="#top" aria-label="Study Pillars — হোম">
+          <Logo slogan />
+        </a>
+
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((l) => (
+            <li key={l.href}>
+              <a href={l.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-navy-800/80 transition hover:bg-navy-800/5 hover:text-navy-800">
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden items-center gap-4 lg:flex">
+          <a href={telHref} className="flex items-center gap-2 text-[15px] font-semibold text-navy-800">
+            <Phone className="h-4 w-4 text-brand-red" />
+            {phoneLabel}
+          </a>
+          <a href="#admission" className="rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
+            ভর্তি চলছে
+          </a>
+        </div>
+
+        <button
+          className="grid h-11 w-11 place-items-center rounded-xl text-navy-800 hover:bg-navy-800/5 lg:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white px-4 pb-10 pt-4 lg:hidden">
+          <ul className="space-y-1">
+            {navLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-lg font-medium text-navy-800 hover:bg-surface">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-6 grid gap-3">
+            <a href="#admission" onClick={() => setOpen(false)} className="rounded-xl bg-brand-red py-3.5 text-center text-lg font-bold text-white">
+              ভর্তির তথ্য নাও
+            </a>
+            <a href={telHref} className="flex items-center justify-center gap-2 rounded-xl border border-line py-3.5 text-lg font-semibold text-navy-800">
+              <Phone className="h-5 w-5 text-brand-red" /> কল করো: {phoneLabel}
+            </a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

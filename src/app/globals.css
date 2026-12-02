@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ─── Brand tokens (logo থেকে নেওয়া; চূড়ান্ত HEX পেলে এখানে বদলান) ─── */
+@theme {
+  --font-bangla: "Hind Siliguri", system-ui, sans-serif;
+  --font-display: "Poppins", "Hind Siliguri", system-ui, sans-serif;
+
+  /* ব্র্যান্ড কালার — লোগো, ব্রোশিওর ও ব্যানার থেকে নেওয়া */
+  --color-navy-950: #0d1827; /* লোগোর ব্যাকগ্রাউন্ড */
+  --color-navy-900: #0f2340; /* ব্যানারের প্যানেল */
+  --color-navy-800: #152d51; /* মূল নেভি (হেডিং, হেডার) */
+  --color-navy-700: #1f3a63;
+
+  --color-brand-green: #2e7d4f; /* "বুঝে শেখো" টেক্সট গ্রিন */
+  --color-brand-leaf: #72b87b; /* লোগোর বাম পাতা */
+  --color-brand-green-soft: #e6f2ea;
+  --color-brand-sky: #8ccbee; /* লোগোর ডান পাতা */
+  --color-brand-sky-soft: #e7f3fb;
+  --color-brand-blue: #3d9fd6; /* টর্চের হাতল */
+  --color-brand-blue-deep: #2678b0;
+  --color-brand-blue-soft: #e6f1f9;
+  --color-brand-red: #db3d36; /* শিখা / "ভর্তি চলছে" */
+  --color-brand-amber: #ecad43; /* শিখার ভেতর */
+  --color-brand-amber-soft: #fbf1dc;
+
+  --color-ink: #152d51;
+  --color-muted: #5a6577;
+  --color-surface: #f5f3ed; /* ব্রোশিওরের ক্রিম */
+  --color-line: #e6e2d8;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  line-height: 1.7;
+}
+
+::selection {
+  background: var(--color-brand-amber);
+  color: var(--color-navy-950);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-amber);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.brand-stripe {
+  height: 6px;
+  background: linear-gradient(90deg, #3d9fd6 0 25%, #72b87b 25% 50%, #ecad43 50% 75%, #db3d36 75% 100%);
+}
+
+.bg-dots {
+  background-image: radial-gradient(rgba(21, 45, 81, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.bg-grid {
+  background-image: linear-gradient(rgba(140, 203, 238, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(140, 203, 238, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, var(--color-brand-amber), #f6cf7d 40%, var(--color-brand-sky));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.06, 0.96) rotate(1.5deg); }
+}
+.animate-flicker {
+  transform-origin: 50% 90%;
+  animation: flicker 1.8s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-reveal { animation: reveal 0.5s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
