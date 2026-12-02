@@ -117,7 +117,7 @@ export function cleanHtml(html: string) {
 }
 
 export function plainText(html: string) {
-  return sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, " ").trim();
+  return sanitizeHtml(html.replace(/<\/?(p|h[1-6]|li|blockquote|pre|br|div|figcaption)[^>]*>/g, " "), { allowedTags: [], allowedAttributes: {} }).replace(/\s+/g, " ").trim();
 }
 
 function normalize(input: PostInput, existing?: Post): Omit<Post, "id" | "createdAt"> {

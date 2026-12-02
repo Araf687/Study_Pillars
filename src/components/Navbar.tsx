@@ -27,7 +27,7 @@ export function Navbar() {
       }`}
     >
       <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6" aria-label="মূল মেনু">
-        <a href="#top" aria-label="Study Pillars — হোম">
+        <a href="/#top" aria-label="Study Pillars — হোম">
           <Logo slogan />
         </a>
 
@@ -42,11 +42,11 @@ export function Navbar() {
         </ul>
 
         <div className="hidden items-center gap-4 lg:flex">
-          <a href={telHref} className="flex items-center gap-2 text-[15px] font-semibold text-navy-800">
+          <a href={telHref} className="hidden items-center gap-2 text-[15px] font-semibold text-navy-800 xl:flex">
             <Phone className="h-4 w-4 text-brand-red" />
             {phoneLabel}
           </a>
-          <a href="#admission" className="rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
+          <a href="/#admission" className="rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
             ভর্তি চলছে
           </a>
         </div>
@@ -74,7 +74,7 @@ export function Navbar() {
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
-            <a href="#admission" onClick={() => setOpen(false)} className="rounded-xl bg-brand-red py-3.5 text-center text-lg font-bold text-white">
+            <a href="/#admission" onClick={() => setOpen(false)} className="rounded-xl bg-brand-red py-3.5 text-center text-lg font-bold text-white">
               ভর্তির তথ্য নাও
             </a>
             <a href={telHref} className="flex items-center justify-center gap-2 rounded-xl border border-line py-3.5 text-lg font-semibold text-navy-800">

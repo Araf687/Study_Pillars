@@ -59,19 +59,21 @@ export const site = {
 export const ph = (value: string, label: string) => value || `[${label}]`;
 
 export const phoneLabel = ph(site.phone, "ফোন নম্বর");
-export const telHref = site.phone ? `tel:${site.phone}` : "#admission";
+export const telHref = site.phone ? `tel:${site.phone}` : "/#admission";
 
 export function waHref(message?: string) {
-  if (!site.whatsapp) return "#admission";
+  if (!site.whatsapp) return "/#admission";
   const q = message ? `?text=${encodeURIComponent(message)}` : "";
   return `https://wa.me/${site.whatsapp}${q}`;
 }
 
+// "/#..." লিখলে ব্লগ পেজ থেকেও হোমপেজের সেকশনে ফিরে যাওয়া যায়
 export const navLinks = [
-  { href: "#reality", label: "বই থেকে বাস্তবে" },
-  { href: "#courses", label: "কোর্স" },
-  { href: "#features", label: "বৈশিষ্ট্য" },
-  { href: "#mentors", label: "মেন্টর" },
-  { href: "#parents", label: "অভিভাবক" },
-  { href: "#faq", label: "প্রশ্নোত্তর" },
+  { href: "/#reality", label: "বই থেকে বাস্তবে" },
+  { href: "/#courses", label: "কোর্স" },
+  { href: "/#features", label: "বৈশিষ্ট্য" },
+  { href: "/#mentors", label: "মেন্টর" },
+  { href: "/#parents", label: "অভিভাবক" },
+  { href: "/#faq", label: "প্রশ্নোত্তর" },
+  { href: "/blog", label: "ব্লগ" },
 ];

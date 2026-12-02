@@ -13,7 +13,7 @@ export function Footer() {
             <p className="mt-2 text-2xl font-bold leading-snug sm:text-3xl">
               তোমার ভবিষ্যতের ভিত্তি গড়ার প্রথম ধাপ <span className="text-brand-leaf">এখানেই।</span>
             </p>
-            <a href="#admission" className="mt-6 inline-block rounded-xl bg-brand-red px-8 py-4 text-lg font-bold text-white transition hover:-translate-y-0.5">
+            <a href="/#admission" className="mt-6 inline-block rounded-xl bg-brand-red px-8 py-4 text-lg font-bold text-white transition hover:-translate-y-0.5">
               আজই ভর্তির তথ্য নাও
             </a>
           </div>
@@ -72,7 +72,7 @@ export function MobileBar() {
         <a href={waHref("আসসালামু আলাইকুম, Study Pillars সম্পর্কে জানতে চাই।")} className="flex flex-col items-center rounded-xl py-1.5 text-xs font-semibold text-navy-800">
           <MessageCircle className="h-5 w-5 text-[#25D366]" /> WhatsApp
         </a>
-        <a href="#admission" className="grid place-items-center rounded-xl bg-brand-red font-bold text-white">
+        <a href="/#admission" className="grid place-items-center rounded-xl bg-brand-red font-bold text-white">
           ভর্তি চলছে
         </a>
       </div>

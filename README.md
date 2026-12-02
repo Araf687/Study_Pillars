@@ -39,5 +39,14 @@ npm run build && npm start
 ## ভর্তি ফর্ম
 ব্যাকএন্ড ছাড়াই কাজ করে — WhatsApp নম্বর দেওয়া থাকলে ফর্মের তথ্য নিয়ে WhatsApp মেসেজ খুলে যায়। পরে চাইলে API route / Google Sheet যোগ করা যাবে।
 
+## ব্লগ ও অ্যাডমিন প্যানেল
+- ব্লগ: `/blog`, প্রতিটি পোস্ট: `/blog/<slug>`
+- অ্যাডমিন: `/admin` — পাসওয়ার্ড `.env.local` ফাইলের `ADMIN_PASSWORD`
+- পোস্ট সেভ হয় `data/posts.json` ফাইলে (ব্যাকআপ রাখুন)
+- ছবি/ভিডিও: Google Drive-এ ফাইল **Anyone with the link** করে শেয়ার দিয়ে লিংক পেস্ট করুন। YouTube লিংকও চলে।
+- শুরুর নমুনা পোস্ট ("HTML শেখার সহজ উপায়") অ্যাডমিন থেকে মুছে দিতে পারেন।
+
 ## Deploy
-Vercel-এ import করলেই চলবে (static page)।
+ব্লগ পোস্ট JSON ফাইলে সেভ হয়, তাই এমন সার্ভারে চালাতে হবে যেখানে ফাইল লেখা যায় (VPS / Node.js হোস্টিং, `npm run build && npm start`)।
+Vercel-এ ফাইল স্থায়ীভাবে সেভ হয় না — সেখানে নিতে চাইলে `src/lib/posts.ts`-এর read/write ডাটাবেসে বদলাতে হবে।
+সার্ভারে `.env.local` (ADMIN_PASSWORD, SESSION_SECRET) অবশ্যই সেট করবেন।
