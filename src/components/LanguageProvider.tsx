@@ -183,7 +183,7 @@ const translations: Record<string, string> = {
   "বিষয় বেছে নাও": "Choose a subject",
   "শিক্ষার্থী": "Student",
   "বই থেকে বাস্তবে": "From Books to Reality",
-  "প্রশ্নোত্তর": "Frequently asked questions",
+  "প্রশ্নোত্তর": "FAQ",
   "তোমার মনে যা প্রশ্ন আছে": "Questions you may have",
   "কোন কোন বিষয় পড়ানো হয়?": "Which subjects do you teach?",
   "আমি ICT / English-এ খুব দুর্বল, আগের পরীক্ষায় খারাপ করেছি। আমার জন্য কি এই কোর্স?": "I'm weak in ICT / English and did poorly in exams. Is this course right for me?",

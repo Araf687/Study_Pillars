@@ -33,17 +33,17 @@ export function Navbar() {
           <Logo slogan />
         </a>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="hidden items-center lg:flex">
           {navLinks.map((l) => (
             <li key={l.href}>
-              <a href={l.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-navy-800/80 transition hover:bg-navy-800/5 hover:text-navy-800">
+              <a href={l.href} className="whitespace-nowrap rounded-lg px-2.5 py-2 text-[15px] font-medium text-navy-800/80 xl:px-3 transition hover:bg-navy-800/5 hover:text-navy-800">
                 {t(l.label)}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden shrink-0 items-center gap-3 lg:flex">
           <button
             type="button"
             onClick={toggleLanguage}
@@ -56,7 +56,7 @@ export function Navbar() {
             <Phone className="h-4 w-4 text-brand-red" />
             {phoneLabel}
           </a>
-          <a href="/#admission" className="rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
+          <a href="/#admission" className="whitespace-nowrap rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
             {t("ভর্তি চলছে")}
           </a>
         </div>
