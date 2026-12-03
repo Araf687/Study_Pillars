@@ -1,5 +1,8 @@
+"use client";
+
 import { Briefcase, Lightbulb, Cpu, MonitorPlay, PenLine, Users, FileCheck2, ClipboardList, NotebookText, MessageSquareHeart } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { useLanguage } from "./LanguageProvider";
 
 /** ব্রোশিওরের "আমাদের বৈশিষ্ট্যসমূহ" — ১০টি পয়েন্ট */
 const features = [
@@ -18,17 +21,18 @@ const features = [
 const tints = ["text-brand-blue-deep bg-brand-blue-soft", "text-brand-green bg-brand-green-soft", "text-[#b07818] bg-brand-amber-soft", "text-brand-red bg-brand-red/10"];
 
 export function Features() {
+  const { t: translate } = useLanguage();
   return (
     <section id="features" className="bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <SectionHeading eyebrow="আমাদের বৈশিষ্ট্যসমূহ" title="কেন Study Pillars?" sub="ভালো ফলাফলের জন্য যা দরকার — বোঝা, অনুশীলন আর নিয়মিত যাচাই — সবই এক জায়গায়।" />
+        <SectionHeading eyebrow={translate("আমাদের বৈশিষ্ট্যসমূহ")} title={translate("কেন Study Pillars?")} sub={translate("ভালো ফলাফলের জন্য যা দরকার — বোঝা, অনুশীলন আর নিয়মিত যাচাই — সবই এক জায়গায়।")} />
         <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
           {features.map(({ icon: Icon, t }, i) => (
             <li key={t} className="flex items-start gap-3 rounded-2xl border border-line bg-white p-5 transition hover:-translate-y-1 hover:shadow-lg hover:shadow-navy-800/5 lg:flex-col">
               <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ${tints[i % 4]}`}>
                 <Icon className="h-5 w-5" />
               </span>
-              <p className="font-semibold leading-relaxed text-navy-800">{t}</p>
+              <p className="font-semibold leading-relaxed text-navy-800">{translate(t)}</p>
             </li>
           ))}
         </ul>

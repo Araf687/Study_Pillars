@@ -1,7 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { bn, formatDate, readingMinutes, type Post } from "@/lib/posts";
+import { readingMinutes, type Post } from "@/lib/posts";
+import { LocalizedDate, ReadingTime } from "./ArticleClient";
 
 const tones = [
   "bg-navy-800 text-white",
@@ -13,9 +14,9 @@ const tones = [
 export function Meta({ post, light = false }: { post: Post; light?: boolean }) {
   return (
     <p className={`flex flex-wrap items-center gap-x-2 text-sm ${light ? "text-white/65" : "text-muted"}`}>
-      <span>{formatDate(post.publishedAt)}</span>
+      <span><LocalizedDate date={post.publishedAt} /></span>
       <span aria-hidden="true">·</span>
-      <span>{bn(readingMinutes(post.content))} মিনিটে পড়া</span>
+      <span><ReadingTime minutes={readingMinutes(post.content)} /></span>
     </p>
   );
 }

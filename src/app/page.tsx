@@ -7,7 +7,8 @@ import { Method } from "@/components/Method";
 import { Features } from "@/components/Features";
 import { Teachers } from "@/components/Teachers";
 import { Parents, FreeResources } from "@/components/Parents";
-import { FAQ, faqs } from "@/components/FAQ";
+import { FAQ } from "@/components/FAQ";
+import { faqs } from "@/config/faqs";
 import { JsonLd } from "@/components/JsonLd";
 import { absUrl, orgId, organizationLd, siteUrl, websiteId } from "@/lib/seo";
 import { Admission } from "@/components/Admission";
@@ -23,7 +24,7 @@ const homeLd = {
       url: siteUrl,
       name: site.name,
       alternateName: "স্টাডি পিলার্স",
-      inLanguage: "bn-BD",
+      inLanguage: "en",
       publisher: { "@id": orgId },
       potentialAction: {
         "@type": "SearchAction",
@@ -33,18 +34,18 @@ const homeLd = {
     },
     ...[
       {
-        name: "HSC ICT (তথ্য ও যোগাযোগ প্রযুক্তি)",
-        description: "HSC ICT-র ৬টি অধ্যায় — নেটওয়ার্কিং, সংখ্যা পদ্ধতি ও লজিক গেট, HTML, C প্রোগ্রামিং, ডেটাবেজ — ইন্ডাস্ট্রির ইঞ্জিনিয়ারদের কাছে বাস্তব উদাহরণ দিয়ে।",
+        name: "HSC ICT (Information and Communication Technology)",
+        description: "All six HSC ICT chapters—including networking, number systems, logic gates, HTML, C programming, and databases—with real-world examples from industry engineers.",
       },
       {
-        name: "HSC English (১ম ও ২য় পত্র)",
-        description: "বেসিক থেকে Grammar, Vocabulary, Reading ও Writing — মুখস্থ নয়, নিয়ম বুঝে ধাপে ধাপে।",
+        name: "HSC English (Papers 1 & 2)",
+        description: "Step-by-step English lessons in grammar, vocabulary, reading, and writing. Understand the rules instead of memorizing.",
       },
     ].map((c) => ({
       "@type": "Course",
       name: c.name,
       description: c.description,
-      inLanguage: "bn",
+      inLanguage: "en",
       educationalLevel: "HSC (Higher Secondary)",
       provider: { "@id": orgId },
       hasCourseInstance: { "@type": "CourseInstance", courseMode: "Onsite", location: `${site.addressShort}` },

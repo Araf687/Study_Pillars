@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { BookOpen, Globe, Database, Network, Terminal, Mail } from "lucide-react";
 import { SectionHeading } from "./SectionHeading";
+import { useLanguage } from "./LanguageProvider";
 
 type Item = {
   key: string;
@@ -11,7 +12,7 @@ type Item = {
   book: string;
   bookVisual: React.ReactNode;
   real: string;
-  realVisual: React.ReactNode;
+  realVisual: React.ReactNode | ((translate: (text: string) => string) => React.ReactNode);
 };
 
 const Code = ({ children }: { children: React.ReactNode }) => (
@@ -64,7 +65,7 @@ const items: Item[] = [
     bookVisual: <Code>{"Star Topology:\n  সব ডিভাইস → একটি Hub/Switch"}</Code>,
     real: "তোমার বাসার Wi-Fi রাউটার ঠিক এই Star Topology-তেই ফোন, ল্যাপটপ, টিভিকে যুক্ত রাখে।",
     realVisual: (
-      <svg viewBox="0 0 220 130" className="w-full rounded-xl border border-line bg-white p-2 shadow-sm" role="img" aria-label="রাউটারের সাথে যুক্ত ডিভাইস">
+      <svg viewBox="0 0 220 130" className="w-full rounded-xl border border-line bg-white p-2 shadow-sm" role="img" aria-label="Devices connected to a router">
         {[[40, 25], [180, 25], [30, 105], [190, 105]].map(([x, y], i) => (
           <line key={i} x1="110" y1="65" x2={x} y2={y} stroke="#5CC3EE" strokeWidth="2" strokeDasharray="4 4" />
         ))}
@@ -86,12 +87,12 @@ const items: Item[] = [
     book: "if-else, loop-এর সিনট্যাক্স মুখস্থ, আর কিছু প্রোগ্রাম হুবহু লিখে আসা।",
     bookVisual: <Code>{"if (marks >= 80)\n    printf(\"A+\");"}</Code>,
     real: "রেজাল্ট দেখার সাইটে তোমার নম্বর থেকে গ্রেড বের করে ঠিক এই লজিক — লজিক বুঝলে যেকোনো প্রোগ্রাম নিজেই লিখতে পারবে।",
-    realVisual: (
+    realVisual: (translate) => (
       <div className="rounded-xl border border-line bg-white p-4 shadow-sm">
-        <p className="text-sm text-muted">নম্বর দাও</p>
+        <p className="text-sm text-muted">{translate("নম্বর দাও")}</p>
         <div className="mt-1 rounded-lg border border-line px-3 py-2 font-mono">86</div>
         <div className="mt-3 flex items-center justify-between rounded-lg bg-brand-green-soft px-3 py-2">
-          <span className="text-sm text-muted">গ্রেড</span>
+          <span className="text-sm text-muted">{translate("গ্রেড")}</span>
           <span className="text-lg font-bold text-brand-green">A+</span>
         </div>
       </div>
@@ -120,6 +121,7 @@ export function RealityTabs() {
   const [active, setActive] = useState(0);
   const id = useId();
   const item = items[active];
+  const { t: translate } = useLanguage();
 
   const onKey = (e: React.KeyboardEvent) => {
     if (e.key === "ArrowRight") setActive((a) => (a + 1) % items.length);
@@ -130,12 +132,12 @@ export function RealityTabs() {
     <section id="reality" className="bg-surface py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Study Pillars-এর পার্থক্য"
-          title={<>বই থেকে <span className="text-brand-green">বাস্তবে</span></>}
-          sub="যা পড়ছো, সেটা বাস্তবে কোথায় কাজে লাগে — এটা জানলে পড়াটা আর মুখস্থ থাকে না, বোঝা হয়ে যায়। একটা বিষয় বেছে নিয়ে দেখো।"
+          eyebrow={translate("Study Pillars-এর পার্থক্য")}
+          title={<>{translate("বই থেকে")} <span className="text-brand-green">{translate("বাস্তবে")}</span></>}
+          sub={translate("যা পড়ছো, সেটা বাস্তবে কোথায় কাজে লাগে — এটা জানলে পড়াটা আর মুখস্থ থাকে না, বোঝা হয়ে যায়। একটা বিষয় বেছে নিয়ে দেখো।")}
         />
 
-        <div role="tablist" aria-label="বিষয় বেছে নাও" onKeyDown={onKey} className="mx-auto mt-10 flex max-w-3xl gap-2 overflow-x-auto pb-2 sm:justify-center">
+        <div role="tablist" aria-label={translate("বিষয় বেছে নাও")} onKeyDown={onKey} className="mx-auto mt-10 flex max-w-3xl gap-2 overflow-x-auto pb-2 sm:justify-center">
           {items.map((it, i) => {
             const Icon = it.icon;
             const selected = i === active;
@@ -152,7 +154,7 @@ export function RealityTabs() {
                   selected ? "bg-navy-800 text-white shadow-lg" : "bg-white text-navy-800 hover:bg-brand-sky-soft"
                 }`}
               >
-                <Icon className="h-4 w-4" /> {it.label}
+                <Icon className="h-4 w-4" /> {translate(it.label)}
               </button>
             );
           })}
@@ -160,9 +162,11 @@ export function RealityTabs() {
 
         <div id={`${id}-panel`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} key={item.key} className="animate-reveal mt-8 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr]">
           <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
-            <p className="flex items-center gap-2 font-bold text-muted"><BookOpen className="h-5 w-5" /> বইয়ে যা পড়ো</p>
-            <p className="mt-3 text-lg leading-relaxed text-ink">{item.book}</p>
-            <div className="mt-5">{item.bookVisual}</div>
+            <p className="flex items-center gap-2 font-bold text-muted"><BookOpen className="h-5 w-5" /> {translate("বইয়ে যা পড়ো")}</p>
+            <p className="mt-3 text-lg leading-relaxed text-ink">{translate(item.book)}</p>
+              <div className="mt-5">
+              {item.key === "net" ? <Code>{translate("Star Topology:\n  সব ডিভাইস → একটি Hub/Switch")}</Code> : item.bookVisual}
+              </div>
           </div>
 
           <div className="flex items-center justify-center" aria-hidden="true">
@@ -170,9 +174,11 @@ export function RealityTabs() {
           </div>
 
           <div className="rounded-3xl border-2 border-brand-green/30 bg-brand-green-soft p-6 sm:p-8">
-            <p className="flex items-center gap-2 font-bold text-brand-green"><Globe className="h-5 w-5" /> বাস্তবে যা হয়</p>
-            <p className="mt-3 text-lg leading-relaxed text-ink">{item.real}</p>
-            <div className="mt-5">{item.realVisual}</div>
+            <p className="flex items-center gap-2 font-bold text-brand-green"><Globe className="h-5 w-5" /> {translate("বাস্তবে যা হয়")}</p>
+            <p className="mt-3 text-lg leading-relaxed text-ink">{translate(item.real)}</p>
+            <div className="mt-5">
+              {typeof item.realVisual === "function" ? item.realVisual(translate) : item.realVisual}
+            </div>
           </div>
         </div>
       </div>

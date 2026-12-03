@@ -4,8 +4,10 @@ import { useEffect, useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { navLinks, phoneLabel, telHref } from "@/config/site";
+import { useLanguage } from "./LanguageProvider";
 
 export function Navbar() {
+  const { language, toggleLanguage, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -26,8 +28,8 @@ export function Navbar() {
         scrolled || open ? "bg-white/95 shadow-[0_4px_20px_rgba(21,45,81,0.08)] backdrop-blur" : "bg-surface/80 backdrop-blur-sm"
       }`}
     >
-      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6" aria-label="মূল মেনু">
-        <a href="/#top" aria-label="Study Pillars — হোম">
+      <nav className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6" aria-label={t("মূল মেনু")}>
+        <a href="/#top" aria-label={`Study Pillars — ${t("হোম")}`}>
           <Logo slogan />
         </a>
 
@@ -35,19 +37,27 @@ export function Navbar() {
           {navLinks.map((l) => (
             <li key={l.href}>
               <a href={l.href} className="rounded-lg px-3 py-2 text-[15px] font-medium text-navy-800/80 transition hover:bg-navy-800/5 hover:text-navy-800">
-                {l.label}
+                {t(l.label)}
               </a>
             </li>
           ))}
         </ul>
 
-        <div className="hidden items-center gap-4 lg:flex">
+        <div className="hidden items-center gap-3 lg:flex">
+          <button
+            type="button"
+            onClick={toggleLanguage}
+            className="rounded-lg border border-line px-3 py-2 text-sm font-bold text-navy-800 transition hover:bg-surface"
+            aria-label={language === "en" ? "Switch language to Bangla" : "Switch language to English"}
+          >
+            {language === "en" ? "বাংলা" : "English"}
+          </button>
           <a href={telHref} className="hidden items-center gap-2 text-[15px] font-semibold text-navy-800 xl:flex">
             <Phone className="h-4 w-4 text-brand-red" />
             {phoneLabel}
           </a>
           <a href="/#admission" className="rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
-            ভর্তি চলছে
+            {t("ভর্তি চলছে")}
           </a>
         </div>
 
@@ -56,7 +66,7 @@ export function Navbar() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
-          aria-label={open ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
+          aria-label={open ? t("মেনু বন্ধ করুন") : t("মেনু খুলুন")}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -68,17 +78,25 @@ export function Navbar() {
             {navLinks.map((l) => (
               <li key={l.href}>
                 <a href={l.href} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3.5 text-lg font-medium text-navy-800 hover:bg-surface">
-                  {l.label}
+                  {t(l.label)}
                 </a>
               </li>
             ))}
           </ul>
           <div className="mt-6 grid gap-3">
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              className="rounded-xl border border-line py-3.5 text-center text-lg font-bold text-navy-800"
+              aria-label={language === "en" ? "Switch language to Bangla" : "Switch language to English"}
+            >
+              {language === "en" ? "বাংলা" : "English"}
+            </button>
             <a href="/#admission" onClick={() => setOpen(false)} className="rounded-xl bg-brand-red py-3.5 text-center text-lg font-bold text-white">
-              ভর্তির তথ্য নাও
+              {t("ভর্তির তথ্য নাও")}
             </a>
             <a href={telHref} className="flex items-center justify-center gap-2 rounded-xl border border-line py-3.5 text-lg font-semibold text-navy-800">
-              <Phone className="h-5 w-5 text-brand-red" /> কল করো: {phoneLabel}
+              <Phone className="h-5 w-5 text-brand-red" /> {t("কল করো:")} {phoneLabel}
             </a>
           </div>
         </div>

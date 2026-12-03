@@ -6,11 +6,12 @@ import { ArrowLeft, ArrowRight, CalendarDays, Clock } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer, MobileBar } from "@/components/Footer";
 import { PostCard } from "@/components/blog/PostCard";
-import { Lightbox, ReadingProgress, Share, Toc } from "@/components/blog/ArticleClient";
-import { bn, formatDate, getPostBySlug, getPublishedPosts, plainText, readingMinutes, withHeadingIds } from "@/lib/posts";
+import { Lightbox, LocalizedDate, ReadingProgress, ReadingTime, Share, Toc } from "@/components/blog/ArticleClient";
+import { getPostBySlug, getPublishedPosts, plainText, readingMinutes, withHeadingIds } from "@/lib/posts";
 import { JsonLd } from "@/components/JsonLd";
 import { absUrl, breadcrumbLd, orgId, siteUrl } from "@/lib/seo";
 import { site } from "@/config/site";
+import { LanguageText } from "@/components/LanguageProvider";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ async function load(slug: string) {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const post = await load((await params).slug);
-  if (!post) return { title: "লেখা পাওয়া যায়নি", robots: { index: false } };
+  if (!post) return { title: "Post not found", robots: { index: false } };
   const url = `/blog/${encodeURIComponent(post.slug)}`;
   const image = post.cover
     ? { url: post.cover, alt: post.title }
@@ -107,8 +108,8 @@ export default async function PostPage({ params }: { params: Params }) {
           {/* ── হেডার ── */}
           <header className="bg-dots bg-surface">
             <div className="mx-auto max-w-4xl px-4 pb-24 pt-12 text-center sm:px-6 lg:pt-20">
-              <nav aria-label="ব্রেডক্রাম্ব" className="flex items-center justify-center gap-2 text-sm font-semibold">
-                <Link href="/blog" className="flex items-center gap-1 text-muted hover:text-navy-800"><ArrowLeft className="h-4 w-4" /> ব্লগ</Link>
+              <nav aria-label="Breadcrumb" className="flex items-center justify-center gap-2 text-sm font-semibold">
+                <Link href="/blog" className="flex items-center gap-1 text-muted hover:text-navy-800"><ArrowLeft className="h-4 w-4" /> <LanguageText text="ব্লগ" /></Link>
                 <span className="text-line">/</span>
                 <Link href={`/blog?category=${encodeURIComponent(post.category)}`} className="rounded-full bg-brand-green-soft px-3 py-0.5 text-brand-green hover:bg-brand-green hover:text-white">
                   {post.category}
@@ -124,8 +125,8 @@ export default async function PostPage({ params }: { params: Params }) {
                     <span className="text-xs">Study Pillars</span>
                   </span>
                 </span>
-                <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" /> {formatDate(post.publishedAt)}</span>
-                <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> {bn(minutes)} মিনিটে পড়া</span>
+                <span className="flex items-center gap-1.5"><CalendarDays className="h-4 w-4" /> <LocalizedDate date={post.publishedAt} /></span>
+                <span className="flex items-center gap-1.5"><Clock className="h-4 w-4" /> <ReadingTime minutes={minutes} /></span>
               </div>
             </div>
           </header>
@@ -145,7 +146,7 @@ export default async function PostPage({ params }: { params: Params }) {
             <div className="min-w-0">
               {showToc && (
                 <details className="mb-10 rounded-2xl border border-line bg-surface p-5 lg:hidden">
-                  <summary className="cursor-pointer font-bold text-navy-800">এই লেখায় যা আছে</summary>
+                  <summary className="cursor-pointer font-bold text-navy-800"><LanguageText text="এই লেখায় যা আছে" /></summary>
                   <div className="mt-4"><Toc headings={headings} /></div>
                 </details>
               )}
@@ -163,7 +164,7 @@ export default async function PostPage({ params }: { params: Params }) {
                   </div>
                 )}
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-                  <p className="font-semibold text-navy-800">লেখাটি কাজে লাগলে বন্ধুদের সাথে শেয়ার করো</p>
+                  <p className="font-semibold text-navy-800"><LanguageText text="লেখাটি কাজে লাগলে বন্ধুদের সাথে শেয়ার করো" /></p>
                   <Share title={post.title} />
                 </div>
               </footer>
@@ -185,11 +186,11 @@ export default async function PostPage({ params }: { params: Params }) {
               <div>
                 <p className="text-sm font-bold uppercase tracking-widest text-brand-amber">{site.session}</p>
                 <p className="mt-2 max-w-xl text-2xl font-bold leading-snug sm:text-3xl">
-                  ICT আর English শিখতে চাও <span className="text-brand-leaf">বাস্তবের আলোকে?</span>
+                  <LanguageText text="ICT আর English শিখতে চাও" /> <span className="text-brand-leaf"><LanguageText text="বাস্তবের আলোকে?" /></span>
                 </p>
               </div>
               <Link href="/#admission" className="flex shrink-0 items-center gap-2 rounded-xl bg-brand-red px-7 py-4 font-bold transition hover:-translate-y-0.5">
-                ভর্তির তথ্য নাও <ArrowRight className="h-5 w-5" />
+                <LanguageText text="ভর্তির তথ্য নাও" /> <ArrowRight className="h-5 w-5" />
               </Link>
             </div>
           </div>
@@ -199,8 +200,8 @@ export default async function PostPage({ params }: { params: Params }) {
         {related.length > 0 && (
           <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6">
             <div className="mb-8 flex items-end justify-between">
-              <h2 className="text-3xl font-bold text-navy-800">আরও পড়ো</h2>
-              <Link href="/blog" className="flex items-center gap-1 font-semibold text-brand-blue-deep hover:underline">সব লেখা <ArrowRight className="h-4 w-4" /></Link>
+              <h2 className="text-3xl font-bold text-navy-800"><LanguageText text="আরও পড়ো" /></h2>
+              <Link href="/blog" className="flex items-center gap-1 font-semibold text-brand-blue-deep hover:underline"><LanguageText text="সব লেখা" /> <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="columns-1 gap-6 sm:columns-2 lg:columns-3">
               {related.map((p, i) => <PostCard key={p.id} post={p} index={i} />)}

@@ -1,7 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
+"use client";
+
 import { Code2, Globe, Network, Server, Cpu, Puzzle, UserRound } from "lucide-react";
 import { site } from "@/config/site";
 import { SectionHeading } from "./SectionHeading";
+import { useLanguage } from "./LanguageProvider";
 
 const ictAreas = [
   { icon: Code2, t: "Software Development" },
@@ -13,14 +16,15 @@ const ictAreas = [
 ];
 
 export function Teachers() {
+  const { t } = useLanguage();
   const mentors = site.mentors.filter((m) => m.name);
   return (
     <section id="mentors" className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="আমাদের মেন্টর"
-          title="ক্লাসরুমে ইন্ডাস্ট্রির অভিজ্ঞতা"
-          sub="আমাদের আইসিটি মেন্টররা বর্তমানে প্রযুক্তি খাতে কাজ করছেন। তাই বইয়ের প্রতিটা অধ্যায় বাস্তবে কোথায় ব্যবহার হয় — সেটা তারা নিজের কাজ থেকেই দেখাতে পারেন।"
+          eyebrow={t("আমাদের মেন্টর")}
+          title={t("ক্লাসরুমে ইন্ডাস্ট্রির অভিজ্ঞতা")}
+          sub={t("আমাদের আইসিটি মেন্টররা বর্তমানে প্রযুক্তি খাতে কাজ করছেন। তাই বইয়ের প্রতিটা অধ্যায় বাস্তবে কোথায় ব্যবহার হয় — সেটা তারা নিজের কাজ থেকেই দেখাতে পারেন।")}
         />
 
         <ul className="mx-auto mt-12 grid max-w-7xl grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5">
@@ -56,7 +60,7 @@ export function Teachers() {
         </ul>
 
         <div className="mt-8 rounded-3xl bg-navy-800 p-7 text-white sm:p-9">
-          <p className="font-bold text-brand-amber">আইসিটি মেন্টরদের কাজের ক্ষেত্র</p>
+          <p className="font-bold text-brand-amber">{t("আইসিটি মেন্টরদের কাজের ক্ষেত্র")}</p>
           <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {ictAreas.map(({ icon: Icon, t }) => (
               <li key={t} className="flex items-center gap-2.5 rounded-xl bg-white/[0.07] px-3 py-3 text-[15px] font-semibold">

@@ -8,11 +8,12 @@ import "@fontsource/poppins/700.css";
 import "./globals.css";
 import { site } from "@/config/site";
 import { seo, siteUrl } from "@/lib/seo";
+import { LanguageProvider, SkipLink } from "@/components/LanguageProvider";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: seo.titleDefault, template: `%s | ${site.name}` },
-  description: seo.description,
+  title: { default: "Study Pillars — HSC English & ICT Coaching in Mirpur, Dhaka", template: `%s | ${site.name}` },
+  description: "Build a strong foundation in HSC English and ICT with concept-based classes and practical examples. Study Pillars, Mirpur 13, Dhaka.",
   keywords: seo.keywords,
   applicationName: site.name,
   authors: [{ name: site.name, url: siteUrl }],
@@ -24,15 +25,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: site.name,
-    locale: "bn_BD",
+    locale: "en_US",
     url: "/",
-    title: "Study Pillars — ইংরেজি ও আইসিটিতে গড়ে তোলো মজবুত ভিত্তি",
-    description: "HSC English & ICT কোচিং — মিরপুর ১৩, ঢাকা। ইন্ডাস্ট্রির ইঞ্জিনিয়ারদের কাছে বাস্তব উদাহরণ দিয়ে বুঝে শেখো।",
+    title: "Study Pillars — Build a strong foundation in English & ICT",
+    description: "HSC English & ICT coaching in Mirpur 13, Dhaka. Learn with real-world examples from industry engineers.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Study Pillars — HSC English ও ICT কোচিং, মিরপুর ১৩",
-    description: "ইন্ডাস্ট্রির ইঞ্জিনিয়ারদের কাছে বাস্তব উদাহরণ দিয়ে HSC ICT ও English শেখো।",
+    title: "Study Pillars — HSC English & ICT Coaching, Mirpur 13",
+    description: "Learn HSC ICT and English through real-world examples from industry engineers.",
   },
   robots: {
     index: true,
@@ -56,15 +57,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="bn">
-      <body className="font-bangla bg-white text-ink antialiased">
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-amber focus:px-4 focus:py-2 focus:text-navy-950"
-        >
-          মূল অংশে যান
-        </a>
-        {children}
+    <html lang="en">
+      <body className="font-display bg-white text-ink antialiased">
+        <LanguageProvider>
+          <SkipLink />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

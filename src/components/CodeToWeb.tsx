@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "./LanguageProvider";
 
 const CODE: { text: string; cls: string }[][] = [
   [{ text: "#include <stdio.h>", cls: "text-[#e0716b]" }],
@@ -26,6 +27,7 @@ const TOTAL = CODE.reduce((n, l) => n + l.reduce((m, t) => m + t.text.length, 0)
 
 /** হিরো ভিজ্যুয়াল — ব্যানারের মতো grammar.txt আর index.c কার্ড; কোড টাইপ হয়, তারপর OUTPUT আসে */
 export function CodePanel() {
+  const { t: translate } = useLanguage();
   const [chars, setChars] = useState(TOTAL);
 
   useEffect(() => {
@@ -82,7 +84,7 @@ export function CodePanel() {
           <span className="h-2.5 w-2.5 rounded-full bg-brand-leaf" />
           <span className="ml-3 border-b-2 border-brand-amber pb-0.5 font-mono text-xs text-white/70">index.c</span>
         </div>
-        <pre className="min-h-[124px] px-5 pt-4 font-mono text-[13px] leading-7 sm:text-sm" aria-label="C প্রোগ্রাম: a + b যোগফল প্রিন্ট করে">
+        <pre className="min-h-[124px] px-5 pt-4 font-mono text-[13px] leading-7 sm:text-sm" aria-label={translate("C প্রোগ্রাম: a + b যোগফল প্রিন্ট করে")}>
           {CODE.map((line, i) => {
             const out = line.map((tok, j) => {
               const take = Math.max(0, Math.min(tok.text.length, left));
