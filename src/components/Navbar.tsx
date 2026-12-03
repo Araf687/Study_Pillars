@@ -56,9 +56,11 @@ export function Navbar() {
             <Phone className="h-4 w-4 text-brand-red" />
             {phoneLabel}
           </a>
+          {/* Admission open button hidden
           <a href="/#admission" className="whitespace-nowrap rounded-xl bg-brand-red px-5 py-2.5 text-[15px] font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-red/30">
             {t("ভর্তি চলছে")}
           </a>
+          */}
         </div>
 
         <button
