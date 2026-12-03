@@ -71,11 +71,9 @@ export function waHref(message?: string) {
 
 // "/#..." লিখলে ব্লগ পেজ থেকেও হোমপেজের সেকশনে ফিরে যাওয়া যায়
 export const navLinks = [
-  { href: "/#reality", label: "বই থেকে বাস্তবে" },
   { href: "/#courses", label: "কোর্স" },
   { href: "/#features", label: "বৈশিষ্ট্য" },
   { href: "/#mentors", label: "মেন্টর" },
-  { href: "/#parents", label: "অভিভাবক" },
   { href: "/#faq", label: "প্রশ্নোত্তর" },
   { href: "/blog", label: "ব্লগ" },
 ];
